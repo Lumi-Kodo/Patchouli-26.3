@@ -172,9 +172,9 @@ public class VariableAssigner {
 	}
 
 	private static IVariable stacks(IVariable arg, HolderLookup.Provider registries) {
-		return IVariable.from(arg.as(Ingredient.class).display().resolveForStacks(new ContextMap.Builder()
-				.withParameter(SlotDisplayContext.REGISTRIES, registries)
-				.create(SlotDisplayContext.CONTEXT)).toArray(new ItemStack[0]), registries);
+		return IVariable.from(arg.as(Ingredient.class).display().resolveForStacks(ContextMap.builder()
+				.set(SlotDisplayContext.REGISTRIES, (net.minecraft.core.RegistryAccess) registries)
+				.buildAndValidate(SlotDisplayContext.CONTEXT)).toArray(new ItemStack[0]), registries);
 	}
 
 	private static String ename(String arg) {

@@ -23,7 +23,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Util;
+import com.mojang.blaze3d.Blaze3D;
+import java.net.URI;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.patchouli.client.base.ClientTicker;
@@ -243,9 +244,9 @@ public abstract class GuiBook extends Screen {
 				tooltip.add(t);
 				targetPage = provider;
 			}
-			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
 		} else if (tooltip != null && !tooltip.isEmpty()) {
-			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+			graphics.tooltip(this.font, tooltip.stream().map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
 		}
 	}
 
@@ -340,7 +341,7 @@ public abstract class GuiBook extends Screen {
 		} else if (event.key() == InputConstants.KEY_BACKSPACE) {
 			back(true);
 			return true;
-		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.handleRecipeKeybind(event.key(), event.scancode(), tooltipStack)) {
+		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.handleRecipeKeybind(event.key(), event.keycode(), tooltipStack)) {
 			return true;
 		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.isModLoaded("jei")
 				&& PatchouliJeiPlugin.handleRecipeKeybind(event, tooltipStack)) {
@@ -570,11 +571,11 @@ public abstract class GuiBook extends Screen {
 		var mc = Minecraft.getInstance();
 		mc.gui.setScreen(new ConfirmLinkScreen(yes -> {
 			if (yes) {
-				Util.getPlatform().openUri(address);
+				Blaze3D.openUri(URI.create(address));
 			}
 
 			mc.gui.setScreen(prevScreen);
-		}, address, false));
+		}, URI.create(address), false));
 	}
 
 	public void displayLexiconGui(GuiBook gui, boolean push) {

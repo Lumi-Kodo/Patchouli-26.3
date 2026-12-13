@@ -1,6 +1,7 @@
 package vazkii.patchouli.client.gui;
 
 import net.minecraft.advancements.AdvancementHolder;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -24,7 +25,7 @@ public class GuiAdvancementsExt extends AdvancementsScreen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (minecraft.options.keyAdvancements.matches(event) || event.scancode() == 1) {
+		if (minecraft.options.keyAdvancements.matches(event) || event.key() == InputConstants.KEY_ESCAPE) {
 			minecraft.gui.setScreen(parent);
 			return true;
 		} else {
