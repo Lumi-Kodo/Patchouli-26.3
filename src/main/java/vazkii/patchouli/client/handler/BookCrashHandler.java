@@ -20,15 +20,15 @@ public class BookCrashHandler implements Supplier<String> {
 	private static final String LABEL = "Patchouli open book context";
 
 	public static void appendToCrashReport(SystemReport report) {
-		var mc = Minecraft.getInstance();
-		if (mc == null || !(mc.gui.screen() instanceof GuiBook)) {
-			return;
-		}
 		try {
+			var mc = Minecraft.getInstance();
+			if (mc == null || mc.gui == null || mc.gui.screen() == null || !(mc.gui.screen() instanceof GuiBook)) {
+				return;
+			}
 			BookCrashHandler handler = new BookCrashHandler();
 			report.setDetail(LABEL, handler::get);
-		} catch (Exception e) {
-			PatchouliAPI.LOGGER.fatal("Failed to extend crash report system info", e);
+		} catch (Exception | LinkageError e) {
+			PatchouliAPI.LOGGER.warn("Failed to extend crash report system info", e);
 		}
 	}
 

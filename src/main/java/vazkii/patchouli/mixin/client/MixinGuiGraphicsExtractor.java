@@ -13,8 +13,8 @@ import vazkii.patchouli.client.handler.TooltipHandler;
 
 @Mixin(GuiGraphicsExtractor.class)
 public class MixinGuiGraphicsExtractor {
-	// Inject into setTooltipForNextFrame(Font font, ItemStack itemStack, int xo, int yo) at the head
-	@Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V", at = @At("HEAD"))
+	// Optional quick-lookup hook; do not prevent game startup if the tooltip API changes.
+	@Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V", at = @At("HEAD"), require = 0)
 	public void patchouli_onSetTooltipForNextFrame(Font font, ItemStack itemStack, int xo, int yo, CallbackInfo ci) {
 		TooltipHandler.onTooltip((GuiGraphicsExtractor) (Object) this, itemStack, xo, yo);
 	}

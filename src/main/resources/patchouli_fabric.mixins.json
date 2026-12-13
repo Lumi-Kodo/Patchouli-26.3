@@ -3,13 +3,11 @@
   "minVersion": "0.8",
   "package": "vazkii.patchouli.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-  ],
+  "mixins": [],
   "client": [
     "client.MixinGameRenderer",
     "client.MixinMinecraft",
-    "client.MixinGuiGraphicsExtractor",
-    "client.MixinAbstractContainerScreen"
+    "client.MixinGuiGraphicsExtractor"
   ],
   "injectors": {
     "defaultRequire": 1
