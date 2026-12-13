@@ -125,6 +125,8 @@ public abstract class GuiBook extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+		ClientTicker.renderTickStart(partialTicks);
+		ClientTicker.renderTickEnd();
 		graphics.pose().pushMatrix();
 		if (scaleFactor != 1) {
 			graphics.pose().scale(scaleFactor, scaleFactor);

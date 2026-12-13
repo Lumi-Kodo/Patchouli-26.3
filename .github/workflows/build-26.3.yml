@@ -33,7 +33,7 @@ jobs:
               esac
               if jar tf "$candidate" 2>/dev/null | grep -Fxq 'net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.class'; then
                 echo "Minecraft classpath: $candidate"
-                javap -p -s -c -classpath "$candidate" net.minecraft.client.gui.screens.inventory.AbstractContainerScreen net.minecraft.client.gui.GuiGraphicsExtractor
+                javap -p -s -c -classpath "$candidate" net.minecraft.client.gui.screens.inventory.AbstractContainerScreen net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.renderer.GameRenderer net.minecraft.client.Minecraft net.minecraft.client.multiplayer.ClientAdvancements net.minecraft.client.KeyMapping net.minecraft.client.gui.screens.Screen
                 break
               fi
             done
@@ -56,3 +56,38 @@ jobs:
           name: patchouli-26.3-fabric
           path: build/libs/*.jar
           if-no-files-found: error
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth mesa-vulkan-drivers libgl1-mesa-dri
+      - name: Minecraft title screen smoke test
+        shell: bash
+        env:
+          PATCHOULI_SMOKE_TEST: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          touch smoke-client.log
+          setsid xvfb-run -a ./gradlew runClient --no-daemon --console=plain > smoke-client.log 2>&1 &
+          pid=$!
+          trap 'kill -- -"$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 240); do
+            if grep -q 'PATCHOULI_SMOKE_TITLE_OK' smoke-client.log; then
+              echo 'Minecraft title screen reached'
+              exit 0
+            fi
+            if ! kill -0 "$pid" 2>/dev/null; then
+              tail -n 150 smoke-client.log
+              exit 1
+            fi
+            sleep 2
+          done
+          tail -n 150 smoke-client.log
+          exit 1
+      - name: Upload startup diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: startup-diagnostics
+          path: |
+            smoke-client.log
+            run/logs/latest.log
+            run/crash-reports/
+          if-no-files-found: warn

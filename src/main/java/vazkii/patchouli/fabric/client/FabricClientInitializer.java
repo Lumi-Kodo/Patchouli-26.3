@@ -3,6 +3,9 @@ package vazkii.patchouli.fabric.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.minecraft.client.gui.screens.TitleScreen;
+import vazkii.patchouli.api.PatchouliAPI;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -34,6 +37,16 @@ public class FabricClientInitializer implements ClientModInitializer {
 		ClientBookRegistry.INSTANCE.init();
 		PersistentData.setup();
 		ClientTickEvents.END_CLIENT_TICK.register(ClientTicker::endClientTick);
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientAdvancements.playerLogout());
+		// CI-only startup probe; never active in a normal game.
+		if ("1".equals(System.getenv("PATCHOULI_SMOKE_TEST"))) {
+			final int[] titleTicks = {0};
+			ClientTickEvents.END_CLIENT_TICK.register(client -> {
+				if (client.gui != null && client.gui.screen() instanceof TitleScreen) {
+					if (++titleTicks[0] == 40) PatchouliAPI.LOGGER.info("PATCHOULI_SMOKE_TITLE_OK");
+				} else titleTicks[0] = 0;
+			});
+		}
 		HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, BookOverlayHud.ID, BookOverlayHud::extractRenderState);
 		HudElementRegistry.attachElementBefore(VanillaHudElements.BOSS_BAR, MultiblockProgressHud.ID, MultiblockProgressHud::extractRenderState);
 		UseBlockCallback.EVENT.register(BookRightClickHandler::onRightClick);

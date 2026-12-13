@@ -5,9 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [
-    "client.MixinGameRenderer",
-    "client.MixinMinecraft",
-    "client.MixinGuiGraphicsExtractor"
+    "client.MixinGuiGraphicsExtractor",
+    "client.MixinAbstractContainerScreen"
   ],
   "injectors": {
     "defaultRequire": 1

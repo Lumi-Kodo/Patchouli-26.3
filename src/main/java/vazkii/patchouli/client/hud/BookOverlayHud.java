@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.patchouli.api.PatchouliAPI;
+import vazkii.patchouli.client.base.ClientTicker;
 import vazkii.patchouli.client.book.BookEntry;
 import vazkii.patchouli.client.handler.BookRightClickHandler;
 import vazkii.patchouli.common.book.Book;
@@ -25,7 +26,10 @@ public final class BookOverlayHud {
 
 	public static void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
+		ClientTicker.renderTickStart(deltaTracker.getGameTimeDeltaPartialTick(false));
+		ClientTicker.renderTickEnd();
 		Player player = mc.player;
+		if (player == null) return;
 		ItemStack bookStack = player.getMainHandItem();
 		if (mc.gui.screen() == null) {
 			Book book = ItemStackUtil.getBookFromStack(bookStack);
