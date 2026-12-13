@@ -10,8 +10,8 @@
     "williewillus"
   ],
   "contact": {
-    "issues": "https://github.com/VazkiiMods/Patchouli/issues",
-    "sources": "https://github.com/Vazkii/ModsPatchouli"
+    "issues": "https://github.com/Lumi-Kodo/Patchouli-26.3/issues",
+    "sources": "https://github.com/Lumi-Kodo/Patchouli-26.3"
   },
 
   "license": "CC BY-NC-SA 3.0",
@@ -34,7 +34,7 @@
 
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
-    "fabric-api": ">=0.161.0",
+    "fabric-api": ">=0.169.4",
     "minecraft": ">=${mc_min_version} <${mc_max_version}"
   }
 }
